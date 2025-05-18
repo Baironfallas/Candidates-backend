@@ -6,7 +6,7 @@ using Services.Dtos.user;
 namespace ApiCandidates.Controllers;
 
 [ApiController]
-[Route("Linkedin/[controller]")]
+[Route("api/[controller]")]
 public class UserController : ControllerBase
 {
     private readonly IUserService _service;
