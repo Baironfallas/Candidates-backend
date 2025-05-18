@@ -15,6 +15,7 @@ namespace Services.Habilities
             return await _context.Habilities
                 .Select(h => new HabilityDto
                 {
+                    HabilityId = h.HabilityId,
                     Name = h.Name
                 })
                 .ToListAsync();
