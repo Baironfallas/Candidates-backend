@@ -1,4 +1,6 @@
-﻿namespace Entities;
+﻿using static System.Net.Mime.MediaTypeNames;
+
+namespace Entities;
 
 public class User
 {
@@ -15,4 +17,8 @@ public class User
     public int RoleId { get; set; }
 
     public Role Role { get; set; }
+
+
+    public virtual ICollection<UserHability> UserHabilities { get; set; } = new List<UserHability>();
+    public virtual ICollection<UserJobOffer> UserJobOffers { get; set; } = new List<UserJobOffer>();
 }
