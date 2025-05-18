@@ -8,6 +8,7 @@ using Services.Habilities;
 using Services.MyDbContext;
 using System.Text;
 using Services.Offers;
+using Services.Companies;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -54,6 +55,7 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 
 builder.Services.AddScoped<IHabilityService, HabilityService>();
 builder.Services.AddScoped<ISvJobOffer, SvJobOffer>();
+builder.Services.AddScoped<ISvCompany, SvCompany>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();

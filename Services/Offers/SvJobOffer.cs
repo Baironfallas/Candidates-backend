@@ -4,7 +4,7 @@
     using Microsoft.Extensions.Logging;
     using Services.Exceptions;
     using Services.Dtos.jobOffer;
-using System.Runtime.InteropServices;
+
 
 
 namespace Services.Offers
@@ -28,7 +28,7 @@ namespace Services.Offers
                         .Include(j => j.Companies)
                         .Select(j => new JobOfferResponseDto
                      {
-         
+                            JobOfferId = j.JobOfferId,
                             Position = j.Position,
                             Description = j.Description,
                             CompanyName = j.Companies.Name
@@ -78,6 +78,7 @@ namespace Services.Offers
 
                     return new JobOfferResponseDto
                     {
+                        JobOfferId = offer.JobOfferId,
                         Position = offer.Position,
                         Description = offer.Description,
                         CompanyName = company?.Name ?? "Desconocida"
