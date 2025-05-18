@@ -1,12 +1,13 @@
 ﻿using Entities;
 using Microsoft.AspNetCore.Mvc;
+using Services;
 using Services.Candidate;
 using Services.Dtos.user;
 
 namespace ApiCandidates.Controllers;
 
 [ApiController]
-[Route("Linkedin/[controller]")]
+[Route("api/[controller]")]
 public class UserController : ControllerBase
 {
     private readonly IUserService _service;
@@ -30,5 +31,13 @@ public class UserController : ControllerBase
         var created = await _service.CreateAsync(dto);
         return CreatedAtAction(nameof(Get), new { id = created.UserId }, created);
     }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        await _service.DeleteAsync(id);
+        return NoContent(); 
+    }
+
 
 }

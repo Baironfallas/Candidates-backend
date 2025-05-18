@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Services.Candidate;
 using Services.Dtos.user;
+using Services.Exceptions;
 using Services.MyDbContext;
 
 namespace Services;
@@ -59,6 +60,24 @@ public class UserService : IUserService
             RoleName = saved.Role?.Name
         };
     }
+    public async Task DeleteAsync(int UserId)
+    {
+        try
+        {
+            var userDelete = await _context.Users.FindAsync(UserId);
 
+            if (userDelete == null)
+            {
+                throw new NotFoundException($"No se encontró el usuario con ID {UserId} para eliminar.");
+            }
+
+            _context.Users.Remove(userDelete);
+            await _context.SaveChangesAsync();
+        }
+        catch (Exception ex)
+        {
+            throw new Exception($"Error al eliminar el usuario con ID {UserId}: {ex.Message}");
+        }
+    }
 
 }
