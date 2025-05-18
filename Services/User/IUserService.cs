@@ -7,5 +7,5 @@ public interface IUserService
 
     Task<UserResponseDto> CreateAsync(CreateUserDto dto);
 
-
+    Task DeleteAsync(int UserId);
 }
