@@ -4,6 +4,7 @@ using Microsoft.IdentityModel.Tokens;
 using Services;
 using Services.Auth;
 using Services.Candidate;
+using Services.Habilities;
 using Services.MyDbContext;
 using System.Text;
 
@@ -49,6 +50,9 @@ builder.Services.AddAuthentication(options =>
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<JwtTokenGenerator>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IHabilityService, HabilityService>();
+
+
 
 
 builder.Services.AddControllers();
