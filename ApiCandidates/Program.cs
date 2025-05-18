@@ -8,6 +8,7 @@ using Services.Habilities;
 using Services.MyDbContext;
 using System.Text;
 using Services.Offers;
+using Services.UserSkills;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -54,6 +55,9 @@ builder.Services.AddScoped<IAuthService, AuthService>();
 
 builder.Services.AddScoped<IHabilityService, HabilityService>();
 builder.Services.AddScoped<ISvJobOffer, SvJobOffer>();
+builder.Services.AddScoped<IUserSkillService, UserSkillService>();
+
+
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
