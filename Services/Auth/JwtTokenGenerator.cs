@@ -25,6 +25,8 @@ namespace Services.Auth
             {
         new Claim("userId", user.UserId.ToString()),
         new Claim("name", user.Name),
+        new Claim("surname", user.Surname),
+        new Claim("email", user.Email),
         new Claim("role", user.Role.Name)
     };
 
@@ -38,6 +40,7 @@ namespace Services.Auth
 
             return new JwtSecurityTokenHandler().WriteToken(token);
         }
+
 
     }
 }
