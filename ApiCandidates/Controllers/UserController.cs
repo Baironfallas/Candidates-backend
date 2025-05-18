@@ -1,5 +1,6 @@
 ﻿using Entities;
 using Microsoft.AspNetCore.Mvc;
+using Services;
 using Services.Candidate;
 using Services.Dtos.user;
 
@@ -30,5 +31,13 @@ public class UserController : ControllerBase
         var created = await _service.CreateAsync(dto);
         return CreatedAtAction(nameof(Get), new { id = created.UserId }, created);
     }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(int id)
+    {
+        await _service.DeleteAsync(id);
+        return NoContent(); 
+    }
+
 
 }

@@ -6,6 +6,7 @@ using Services.Auth;
 using Services.Candidate;
 using Services.MyDbContext;
 using System.Text;
+using Services.Offers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -49,6 +50,7 @@ builder.Services.AddAuthentication(options =>
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddScoped<JwtTokenGenerator>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<ISvJobOffer, SvJobOffer>();
 
 
 builder.Services.AddControllers();
