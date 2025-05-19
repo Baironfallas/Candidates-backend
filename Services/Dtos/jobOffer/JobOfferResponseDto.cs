@@ -8,7 +8,7 @@ namespace Services.Dtos.jobOffer
 {
     public class JobOfferResponseDto
     {
-        
+        public int JobOfferId { get; set; }
         public string Position { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
         public string CompanyName { get; set; } = string.Empty;
