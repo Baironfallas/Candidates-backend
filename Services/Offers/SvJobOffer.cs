@@ -26,13 +26,18 @@ namespace Services.Offers
                 {
                     return await _context.JobOffers
                         .Include(j => j.Companies)
+                        .Include(j=> j.JobOfferHabilities)
+                            .ThenInclude(jh =>jh.Hability)
                         .Select(j => new JobOfferResponseDto
                      {
                             JobOfferId = j.JobOfferId,
                             Position = j.Position,
                             Description = j.Description,
-                            CompanyName = j.Companies.Name
-                    })
+                            CompanyName = j.Companies.Name,
+                             abilities = j.JobOfferHabilities
+                            .Select(jh => jh.Hability!.Name)
+                            .ToList()
+                        })
                             .ToListAsync();
                 }
                 catch (Exception ex)
@@ -71,17 +76,43 @@ namespace Services.Offers
                             Description = dto.Description,
                         };
 
+
+                        if (dto.abilityIds != null && dto.abilityIds.Any())
+                        { 
+                            foreach(var habId in dto.abilityIds)
+                            {
+                                var ability = await _context.Habilities.FindAsync(habId);
+
+                                if (ability == null)
+                                {
+                                    throw new BusinessException($"La habilidad con ID '{habId}' no existe.");
+                                }
+                                    offer.JobOfferHabilities.Add(new JobOfferHability
+                                    { 
+                                        HabilityId = ability.HabilityId,
+                                        
+                                    });
+                            }
+                        }
+
                     _context.JobOffers.Add(offer);
                     await _context.SaveChangesAsync();
 
-                    var company = await _context.Companies.FirstOrDefaultAsync(c => c.CompanyId == offer.CompanyId);
+                            var habilityNames = await _context.JobOfferHabilities
+                            .Where(jh => jh.JobOfferId == offer.JobOfferId)
+                            .Include(jh => jh.Hability)
+                            .Select(jh => jh.Hability!.Name)
+                            .ToListAsync();
+
+                var company = await _context.Companies.FirstOrDefaultAsync(c => c.CompanyId == offer.CompanyId);
 
                     return new JobOfferResponseDto
                     {
                         JobOfferId = offer.JobOfferId,
                         Position = offer.Position,
                         Description = offer.Description,
-                        CompanyName = company?.Name ?? "Desconocida"
+                        CompanyName = company?.Name ?? "Desconocida",
+                        abilities = habilityNames
                     };
                 }
                 catch (Exception ex)
