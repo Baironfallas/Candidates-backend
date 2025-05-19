@@ -1,5 +1,4 @@
-﻿// Controllers/UserSkillsController.cs
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Services.Dtos.UserSkills;
 using Services.UserSkills;
 
@@ -12,7 +11,19 @@ namespace ApiCandidates.Controllers
         private readonly IUserSkillService _svc;
         public UserSkillsController(IUserSkillService svc) => _svc = svc;
 
-        /// Asocia una habilidad al candidato
+
+        [HttpGet("{candidateId}/skills")]
+        [ProducesResponseType(200, Type = typeof(IEnumerable<UserSkillReadDto>))]
+        [ProducesResponseType(404)]
+        public async Task<ActionResult<IEnumerable<UserSkillReadDto>>> Get(int candidateId)
+        {
+            var skills = await _svc.GetSkillsByUserAsync(candidateId);
+            if (skills == null || !skills.Any())
+                return NotFound($"No se encontraron habilidades para el candidato {candidateId}.");
+
+            return Ok(skills);
+        }
+
 
         [HttpPost]
         [ProducesResponseType(200)]
@@ -30,7 +41,6 @@ namespace ApiCandidates.Controllers
         }
 
 
-        /// Elimina una habilidad del candidato
 
         [HttpDelete("{candidateId}/skill/{skillId}")]
         [ProducesResponseType(200)]
@@ -43,5 +53,8 @@ namespace ApiCandidates.Controllers
 
             return Ok();
         }
+
+
+       
     }
 }
