@@ -8,6 +8,7 @@ using Services.Habilities;
 using Services.MyDbContext;
 using System.Text;
 using Services.Offers;
+using Services.UserJobOffers;
 
 using Services.UserSkills;
 
@@ -61,7 +62,7 @@ builder.Services.AddScoped<IHabilityService, HabilityService>();
 builder.Services.AddScoped<ISvJobOffer, SvJobOffer>();
 
 builder.Services.AddScoped<IUserSkillService, UserSkillService>();
-
+builder.Services.AddScoped<ISvUserJobOffer, UserJobOfferService>();
 
 
 builder.Services.AddScoped<ISvCompany, SvCompany>();
