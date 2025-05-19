@@ -35,5 +35,12 @@ namespace API.Controllers
             await _service.DeletePostulationAsync(userId, jobOfferId);
             return Ok("Postulación eliminada correctamente.");
         }
+        [HttpGet("matching-any-skill/{userId}")]
+        public async Task<IActionResult> GetOffersByAnySkill(int userId)
+        {
+            var result = await _service.GetOffersMatchingUserSkillsAsync(userId);
+            return Ok(result);
+        }
+
     }
 }

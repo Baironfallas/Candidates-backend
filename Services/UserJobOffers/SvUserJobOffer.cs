@@ -55,6 +55,44 @@ namespace Services.UserJobOffers
                 throw;
             }   
         }
+        public async Task<IEnumerable<JobOfferResponseDto>> GetOffersMatchingUserSkillsAsync(int userId)
+        {
+            try
+            {
+                var userSkillIds = await _context.UserHabilities
+                    .Where(uh => uh.UserId == userId)
+                    .Select(uh => uh.HabilityId)
+                    .ToListAsync();
+
+                if (!userSkillIds.Any())
+                    return Enumerable.Empty<JobOfferResponseDto>();
+
+                var offers = await _context.JobOffers
+                    .Include(jo => jo.Companies)
+                    .Include(jo => jo.JobOfferHabilities)
+                        .ThenInclude(jh => jh.Hability)
+                    .Where(jo =>
+                        jo.JobOfferHabilities.Any(jh => userSkillIds.Contains(jh.HabilityId))) // ✅ solo filtra las ofertas
+                    .ToListAsync();
+
+                return offers.Select(jo => new JobOfferResponseDto
+                {
+                    JobOfferId = jo.JobOfferId,
+                    Position = jo.Position,
+                    Description = jo.Description,
+                    CompanyName = jo.Companies!.Name,
+                    abilities = jo.JobOfferHabilities
+                        .Select(jh => jh.Hability!.Name) // ✅ sin filtro, se muestran todas
+                        .ToList()
+                }).ToList();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error al obtener ofertas con habilidades coincidentes del usuario.");
+                throw;
+            }
+        }
+
 
         public async Task<IEnumerable<JobOfferResponseDto>> GetUserJobOffersAsync(int userId)
         {

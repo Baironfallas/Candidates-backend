@@ -14,15 +14,13 @@ namespace ApiCandidates.Controllers
 
         [HttpGet("{candidateId}/skills")]
         [ProducesResponseType(200, Type = typeof(IEnumerable<UserSkillReadDto>))]
-        [ProducesResponseType(404)]
         public async Task<ActionResult<IEnumerable<UserSkillReadDto>>> Get(int candidateId)
         {
             var skills = await _svc.GetSkillsByUserAsync(candidateId);
-            if (skills == null || !skills.Any())
-                return NotFound($"No se encontraron habilidades para el candidato {candidateId}.");
-
-            return Ok(skills);
+            // ✅ Siempre retorna 200 OK
+            return Ok(skills ?? Enumerable.Empty<UserSkillReadDto>());
         }
+
 
 
         [HttpPost]
