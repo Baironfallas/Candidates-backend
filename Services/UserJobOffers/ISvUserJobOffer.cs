@@ -12,5 +12,7 @@ namespace Services.UserJobOffers
         Task PostulateAsync(int userId, int jobOfferId);
         Task<IEnumerable<JobOfferResponseDto>> GetUserJobOffersAsync(int userId);
         Task DeletePostulationAsync(int userId, int jobOfferId);
+
+        Task<IEnumerable<JobOfferResponseDto>> GetOffersMatchingUserSkillsAsync(int userId);
     }
 }
