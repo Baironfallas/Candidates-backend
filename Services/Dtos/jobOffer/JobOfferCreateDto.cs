@@ -16,5 +16,7 @@ namespace Services.Dtos.jobOffer
 
         [Required]
         public string Description { get; set; } = string.Empty;
+
+        public List<int> abilityIds { get; set; } = new List<int>();
     }
 }
