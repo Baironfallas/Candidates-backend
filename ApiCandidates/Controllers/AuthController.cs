@@ -21,7 +21,7 @@ namespace ApiCandidates.Controllers
             try
             {
                 var token = await _authService.LoginAsync(loginUserDto);
-                return Ok(new { token }); // ✅ JSON con clave "token"
+                return Ok(new { token });
             }
             catch (Exception ex)
             {

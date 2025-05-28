@@ -6,9 +6,6 @@ using Services.MyDbContext;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Services.UserJobOffers
 {
@@ -72,7 +69,7 @@ namespace Services.UserJobOffers
                     .Include(jo => jo.JobOfferHabilities)
                         .ThenInclude(jh => jh.Hability)
                     .Where(jo =>
-                        jo.JobOfferHabilities.Any(jh => userSkillIds.Contains(jh.HabilityId))) // ✅ solo filtra las ofertas
+                        jo.JobOfferHabilities.Any(jh => userSkillIds.Contains(jh.HabilityId))) 
                     .ToListAsync();
 
                 return offers.Select(jo => new JobOfferResponseDto
@@ -82,7 +79,7 @@ namespace Services.UserJobOffers
                     Description = jo.Description,
                     CompanyName = jo.Companies!.Name,
                     abilities = jo.JobOfferHabilities
-                        .Select(jh => jh.Hability!.Name) // ✅ sin filtro, se muestran todas
+                        .Select(jh => jh.Hability!.Name) 
                         .ToList()
                 }).ToList();
             }

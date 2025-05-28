@@ -17,7 +17,7 @@ namespace ApiCandidates.Controllers
         public async Task<ActionResult<IEnumerable<UserSkillReadDto>>> Get(int candidateId)
         {
             var skills = await _svc.GetSkillsByUserAsync(candidateId);
-            // ✅ Siempre retorna 200 OK
+       
             return Ok(skills ?? Enumerable.Empty<UserSkillReadDto>());
         }
 

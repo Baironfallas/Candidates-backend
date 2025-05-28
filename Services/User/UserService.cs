@@ -46,7 +46,7 @@ public class UserService : IUserService
         _context.Users.Add(candidate);
         await _context.SaveChangesAsync();
 
-        // Cargar el Role con Include
+        
         var saved = await _context.Users
             .Include(c => c.Role)
             .FirstOrDefaultAsync(c => c.UserId == candidate.UserId);
