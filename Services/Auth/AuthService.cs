@@ -17,10 +17,10 @@ public class AuthService : IAuthService
     public async Task<string> LoginAsync(LoginUserDto dto)
     {
         var user = await _context.Users
-            .Include(u => u.Role) // 👈 Incluimos el rol para el token
+            .Include(u => u.Role) 
             .FirstOrDefaultAsync(u =>
                 u.Email.ToLower() == dto.Email.ToLower() &&
-                u.Password == dto.Password); // Comparación directa
+                u.Password == dto.Password); 
 
         if (user == null)
             throw new Exception("Credenciales inválidas");

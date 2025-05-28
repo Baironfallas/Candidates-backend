@@ -50,7 +50,7 @@ public class MyContext : DbContext
             new Hability { HabilityId = 10, Name = "C++" }
         );
 
-        // User <-> Hability
+        
         modelBuilder.Entity<UserHability>()
        .HasKey(uh => new { uh.UserId, uh.HabilityId });
 
@@ -64,9 +64,7 @@ public class MyContext : DbContext
             .WithMany(h => h.UserHabilities)
             .HasForeignKey(uh => uh.HabilityId);
 
-            
-
-        // User <-> JobOffer
+       
         modelBuilder.Entity<UserJobOffer>()
         .HasKey(uj => new { uj.UserId, uj.JobOfferId });
 
@@ -81,7 +79,7 @@ public class MyContext : DbContext
             .HasForeignKey(uj => uj.JobOfferId);
 
 
-        // JobOffer <-> Hability
+       
         modelBuilder.Entity<JobOfferHability>()
             .HasKey(jh => new { jh.JobOfferId, jh.HabilityId });
 
@@ -96,7 +94,6 @@ public class MyContext : DbContext
             .HasForeignKey(jh => jh.HabilityId);
 
 
-        // JobOffer -> Company (relación N:1)
         modelBuilder.Entity<JobOffer>()
             .HasOne(j => j.Companies)
             .WithMany(c => c.JobOffers)

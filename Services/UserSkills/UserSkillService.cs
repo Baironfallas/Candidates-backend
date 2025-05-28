@@ -59,7 +59,7 @@ namespace Services.UserSkills
 
         public async Task<IEnumerable<UserSkillReadDto>> GetSkillsByUserAsync(int candidateId)
         {
-            // Si el usuario no existe, devolvemos lista vacía
+            
             if (!await _context.Users.AnyAsync(u => u.UserId == candidateId))
                 return Enumerable.Empty<UserSkillReadDto>();
 
