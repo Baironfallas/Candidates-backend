@@ -1,6 +1,40 @@
-@ApiCandidates_HostAddress = http://localhost:5131
+@host = http://localhost:5131
+@token = paste-token-from-login
 
-GET {{ApiCandidates_HostAddress}}/weatherforecast/
-Accept: application/json
+### Register
+POST {{host}}/api/users
+Content-Type: application/json
 
-###
+{
+  "name": "Ana",
+  "surname": "Pérez",
+  "email": "ana@example.com",
+  "password": "Password123"
+}
+
+### Login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "ana@example.com",
+  "password": "Password123"
+}
+
+### Skills catalog
+GET {{host}}/api/skills
+
+### Add skill to current user
+POST {{host}}/api/userskills
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{ "skillId": 1 }
+
+### Offers matching my skills
+GET {{host}}/api/userjoboffers/matching-skills
+Authorization: Bearer {{token}}
+
+### Apply to offer
+POST {{host}}/api/userjoboffers/1
+Authorization: Bearer {{token}}
