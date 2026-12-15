@@ -1,14 +1,10 @@
 ﻿using Services.Dtos.UserSkills;
 
-namespace Services.UserSkills { 
+namespace Services.UserSkills;
 
- 
-    public interface IUserSkillService
-    {
-        Task<bool> AssociateSkillAsync(UserSkillCreateDto dto);
-        Task<bool> RemoveSkillAsync(int candidateId, int skillId);
-
-        Task<IEnumerable<UserSkillReadDto>> GetSkillsByUserAsync(int candidateId);
-
-    }
+public interface IUserSkillService
+{
+    Task<IEnumerable<UserSkillReadDto>> GetSkillsByUserAsync(int userId);
+    Task AddSkillAsync(int userId, int skillId);
+    Task RemoveSkillAsync(int userId, int skillId);
 }

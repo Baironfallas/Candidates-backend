@@ -1,28 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Net.Mime.MediaTypeNames;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace Entities
+namespace Entities;
+
+public class JobOffer
 {
-    public class JobOffer
-    {
-        [Key] 
-        public int JobOfferId { get; set; }
+    public int JobOfferId { get; set; }
 
-        [Required]
-        public string Position { get; set; } = string.Empty;
-        [Required]
-        public string Description { get; set; } = string.Empty;
+    [MaxLength(200)]
+    public string Position { get; set; } = string.Empty;
 
-        public int CompanyId { get; set; }
-        public virtual Company? Companies { get; set; }
+    public string Description { get; set; } = string.Empty;
 
+    public int CompanyId { get; set; }
+    public Company? Company { get; set; }
 
-        public virtual ICollection<JobOfferHability> JobOfferHabilities { get; set; } = new List<JobOfferHability>();
-        public virtual ICollection<UserJobOffer> UserJobOffers { get; set; } = new List<UserJobOffer>();
-    }
+    public ICollection<JobOfferSkill> JobOfferSkills { get; set; } = new List<JobOfferSkill>();
+    public ICollection<UserJobOffer> UserJobOffers { get; set; } = new List<UserJobOffer>();
 }

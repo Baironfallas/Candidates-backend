@@ -1,26 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace Entities
+namespace Entities;
+
+public class Company
 {
-    public class Company
-    {
-        [Key]
-        public int CompanyId { get; set; }
+    public int CompanyId { get; set; }
 
-        [Required]
-        public string Name { get; set; } = string.Empty;
-        [Required]
-        public string Website { get; set; } = string.Empty;
+    [MaxLength(200)]
+    public string Name { get; set; } = string.Empty;
 
-        [Required]
-        public string Email { get; set; } = string.Empty;
+    [MaxLength(300)]
+    public string Website { get; set; } = string.Empty;
 
-        public virtual ICollection<JobOffer> JobOffers { get; set; } = new List<JobOffer>();
+    [MaxLength(256)]
+    public string Email { get; set; } = string.Empty;
 
-    }
+    public ICollection<JobOffer> JobOffers { get; set; } = new List<JobOffer>();
 }

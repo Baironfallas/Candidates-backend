@@ -1,58 +1,45 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using ApiCandidates.Extensions;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Services.Dtos.UserSkills;
 using Services.UserSkills;
 
-namespace ApiCandidates.Controllers
+namespace ApiCandidates.Controllers;
+
+// Skills of the authenticated user (taken from the JWT, never from the request).
+[ApiController]
+[Route("api/[controller]")]
+[Authorize]
+public class UserSkillsController : ControllerBase
 {
-    [ApiController]
-    [Route("api/[controller]")]
-    public class UserSkillsController : ControllerBase
+    private readonly IUserSkillService _service;
+
+    public UserSkillsController(IUserSkillService service)
     {
-        private readonly IUserSkillService _svc;
-        public UserSkillsController(IUserSkillService svc) => _svc = svc;
+        _service = service;
+    }
 
+    [HttpGet]
+    public async Task<ActionResult<IEnumerable<UserSkillReadDto>>> Get()
+    {
+        return Ok(await _service.GetSkillsByUserAsync(User.GetUserId()));
+    }
 
-        [HttpGet("{candidateId}/skills")]
-        [ProducesResponseType(200, Type = typeof(IEnumerable<UserSkillReadDto>))]
-        public async Task<ActionResult<IEnumerable<UserSkillReadDto>>> Get(int candidateId)
-        {
-            var skills = await _svc.GetSkillsByUserAsync(candidateId);
-       
-            return Ok(skills ?? Enumerable.Empty<UserSkillReadDto>());
-        }
+    [HttpPost]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Post([FromBody] UserSkillCreateDto dto)
+    {
+        await _service.AddSkillAsync(User.GetUserId(), dto.SkillId);
+        return NoContent();
+    }
 
-
-
-        [HttpPost]
-        [ProducesResponseType(200)]
-        [ProducesResponseType(400)]
-        public async Task<ActionResult> Post([FromBody] UserSkillCreateDto dto)
-        {
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
-
-            var ok = await _svc.AssociateSkillAsync(dto);
-            if (!ok)
-                return BadRequest("No se pudo asociar la habilidad al candidato.");
-
-            return Ok();
-        }
-
-
-
-        [HttpDelete("{candidateId}/skill/{skillId}")]
-        [ProducesResponseType(200)]
-        [ProducesResponseType(404)]
-        public async Task<ActionResult> Delete(int candidateId, int skillId)
-        {
-            var ok = await _svc.RemoveSkillAsync(candidateId, skillId);
-            if (!ok)
-                return NotFound("La asociación no existe.");
-
-            return Ok();
-        }
-
-
-       
+    [HttpDelete("{skillId:int}")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> Delete(int skillId)
+    {
+        await _service.RemoveSkillAsync(User.GetUserId(), skillId);
+        return NoContent();
     }
 }

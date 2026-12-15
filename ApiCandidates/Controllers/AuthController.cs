@@ -1,33 +1,26 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Services.Auth;
-using Services.Dtos.user;
+using Services.Dtos.Users;
 
-namespace ApiCandidates.Controllers
+namespace ApiCandidates.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+public class AuthController : ControllerBase
 {
-    [ApiController]
-    [Route("api/[controller]")]
-    public class AuthController : ControllerBase
+    private readonly IAuthService _authService;
+
+    public AuthController(IAuthService authService)
     {
-        private readonly IAuthService _authService;
+        _authService = authService;
+    }
 
-        public AuthController(IAuthService authService)
-        {
-            _authService = authService;
-        }
-
-        [HttpPost("login")]
-        public async Task<IActionResult> Login([FromBody] LoginUserDto loginUserDto)
-        {
-            try
-            {
-                var token = await _authService.LoginAsync(loginUserDto);
-                return Ok(new { token });
-            }
-            catch (Exception ex)
-            {
-                return Unauthorized(new { message = ex.Message });
-            }
-        }
-
+    [HttpPost("login")]
+    [ProducesResponseType(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    public async Task<IActionResult> Login([FromBody] LoginUserDto dto)
+    {
+        var token = await _authService.LoginAsync(dto);
+        return Ok(new { token });
     }
 }
