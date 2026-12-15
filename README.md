@@ -120,3 +120,11 @@ dotnet test
 ```
 
 Tests run against an in-memory SQLite database, so they exercise real SQL translation without needing SQL Server. They also run on every push and pull request through GitHub Actions.
+
+## Team & contributions
+
+Built as a team academic project using a feature-branch workflow with pull requests.
+
+- **Bairon Fallas** ([@Baironfallas](https://github.com/Baironfallas)): solution setup and layered structure, JWT authentication and user management, skill-matching endpoint, code review and PR integration, and the post-course refactor (security, architecture, tests, CI, Docker).
+- **Jhonn Granados** ([@Jhonpy22](https://github.com/Jhonpy22)): domain entities and EF Core model, companies, job offers with required skills, and job applications.
+- **Jimena Jiménez** ([@JimenaJG](https://github.com/JimenaJG)): skills catalog and user skills management.
