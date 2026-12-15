@@ -1,77 +1,52 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+﻿using Entities;
 using Microsoft.EntityFrameworkCore;
+using Services.Data;
 using Services.Dtos.UserSkills;
-using Services.MyDbContext;
-using Entities;
+using Services.Exceptions;
 
-namespace Services.UserSkills
+namespace Services.UserSkills;
+
+public class UserSkillService : IUserSkillService
 {
-    public class UserSkillService : IUserSkillService
+    private readonly AppDbContext _context;
+
+    public UserSkillService(AppDbContext context)
     {
-        private readonly MyContext _context;
-        public UserSkillService(MyContext context) => _context = context;
+        _context = context;
+    }
 
-        public async Task<bool> AssociateSkillAsync(UserSkillCreateDto dto)
-        {
-            try
+    public async Task<IEnumerable<UserSkillReadDto>> GetSkillsByUserAsync(int userId)
+    {
+        return await _context.UserSkills
+            .Where(us => us.UserId == userId)
+            .Select(us => new UserSkillReadDto
             {
-                if (!await _context.Users.AnyAsync(u => u.UserId == dto.CandidateId))
-                    return false;
+                SkillId = us.SkillId,
+                Name = us.Skill!.Name
+            })
+            .ToListAsync();
+    }
 
-                if (!await _context.Habilities.AnyAsync(h => h.HabilityId == dto.SkillId))
-                    return false;
+    public async Task AddSkillAsync(int userId, int skillId)
+    {
+        if (!await _context.Skills.AnyAsync(s => s.SkillId == skillId))
+            throw new NotFoundException($"La habilidad con ID {skillId} no existe.");
 
-                if (await _context.UserHabilities
-                    .AnyAsync(uh => uh.UserId == dto.CandidateId && uh.HabilityId == dto.SkillId))
-                    return true;
+        // Idempotent: adding a skill the user already has is not an error.
+        if (await _context.UserSkills.AnyAsync(us => us.UserId == userId && us.SkillId == skillId))
+            return;
 
-                var link = new UserHability
-                {
-                    UserId = dto.CandidateId,
-                    HabilityId = dto.SkillId
-                };
-                await _context.Set<UserHability>().AddAsync(link);
-                await _context.SaveChangesAsync();
+        _context.UserSkills.Add(new UserSkill { UserId = userId, SkillId = skillId });
+        await _context.SaveChangesAsync();
+    }
 
-                return true;
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("Error al asociar la habilidad", ex);
-            }
-        }
+    public async Task RemoveSkillAsync(int userId, int skillId)
+    {
+        var link = await _context.UserSkills
+            .FirstOrDefaultAsync(us => us.UserId == userId && us.SkillId == skillId)
+            ?? throw new NotFoundException("La asociación no existe.");
 
-        public async Task<bool> RemoveSkillAsync(int candidateId, int skillId)
-        {
-            var link = await _context.UserHabilities
-                .FirstOrDefaultAsync(uh => uh.UserId == candidateId && uh.HabilityId == skillId);
-
-            if (link == null)
-                return false;
-
-            _context.UserHabilities.Remove(link);
-            await _context.SaveChangesAsync();
-            return true;
-        }
-
-        public async Task<IEnumerable<UserSkillReadDto>> GetSkillsByUserAsync(int candidateId)
-        {
-            
-            if (!await _context.Users.AnyAsync(u => u.UserId == candidateId))
-                return Enumerable.Empty<UserSkillReadDto>();
-
-            return await _context.UserHabilities
-                .Where(uh => uh.UserId == candidateId)
-                .Include(uh => uh.Hability)
-                .Select(uh => new UserSkillReadDto
-                {
-                    SkillId = uh.HabilityId,
-                    Name = uh.Hability.Name
-                })
-                .ToListAsync();
-        }
+        _context.UserSkills.Remove(link);
+        await _context.SaveChangesAsync();
     }
 }

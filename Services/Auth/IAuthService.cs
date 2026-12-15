@@ -1,9 +1,8 @@
-﻿
-using Services.Dtos.user;
+﻿using Services.Dtos.Users;
 
 namespace Services.Auth;
 
 public interface IAuthService
 {
-    Task<string> LoginAsync(LoginUserDto loginUserDto); 
+    Task<string> LoginAsync(LoginUserDto dto);
 }

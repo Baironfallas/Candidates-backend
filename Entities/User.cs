@@ -1,24 +1,25 @@
-﻿using static System.Net.Mime.MediaTypeNames;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Entities;
 
 public class User
 {
     public int UserId { get; set; }
-    public string Name { get; set; } 
 
-    public string Surname { get; set; }
-    public string Email { get; set; }
+    [MaxLength(100)]
+    public string Name { get; set; } = string.Empty;
 
-    public string Password { get; set; }
+    [MaxLength(100)]
+    public string Surname { get; set; } = string.Empty;
 
-    //relaciones
+    [MaxLength(256)]
+    public string Email { get; set; } = string.Empty;
+
+    public string PasswordHash { get; set; } = string.Empty;
 
     public int RoleId { get; set; }
+    public Role? Role { get; set; }
 
-    public Role Role { get; set; }
-
-
-    public virtual ICollection<UserHability> UserHabilities { get; set; } = new List<UserHability>();
-    public virtual ICollection<UserJobOffer> UserJobOffers { get; set; } = new List<UserJobOffer>();
+    public ICollection<UserSkill> UserSkills { get; set; } = new List<UserSkill>();
+    public ICollection<UserJobOffer> UserJobOffers { get; set; } = new List<UserJobOffer>();
 }
