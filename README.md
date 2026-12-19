@@ -81,7 +81,7 @@ cp .env.example .env   # then edit the values
 docker compose up --build
 ```
 
-Open **http://localhost:8080/swagger**. Migrations are applied on startup and the admin user from `.env` is created automatically.
+Open **http://localhost:8080/swagger**. Migrations are applied on startup, sample companies and job offers are seeded on an empty database, and the admin user from `.env` is created automatically.
 
 ### Option 2: Local
 
